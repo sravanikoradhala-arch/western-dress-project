@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — VELOUR</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span>Vel</span>our</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="dresses.html">Dresses</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+          <i class="bi bi-moon"></i> Dark
+        </button>
+        <button class="cart-btn" onclick="openCartDrawer()">
+          <i class="bi bi-bag"></i>
+          <span id="cartCount" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section style="background:var(--ink); padding:60px 0 50px; text-align:center; border-bottom:1px solid rgba(201,168,76,0.2)">
+  <p class="section-label" style="color:var(--gold)">We'd Love to Hear From You</p>
+  <h1 style="font-family:var(--font-display);font-size:3rem;font-weight:300;color:var(--champagne)">
+    Get in <em style="font-style:italic;color:var(--gold-light)">Touch</em>
+  </h1>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section page-section">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- FORM -->
+      <div class="col-lg-7">
+        <div class="contact-form-wrapper">
+          <p class="section-label" style="margin-bottom:6px">Send a Message</p>
+          <h2 class="section-title" style="margin-bottom:6px">We'll <em>respond</em> within 24h</h2>
+          <div class="section-divider"></div>
+
+          <form id="contactForm" novalidate>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label for="nameInput" class="form-label">Full Name</label>
+                <input type="text" id="nameInput" class="form-control" placeholder="Your full name">
+                <div class="invalid-feedback">Please enter your name (min 2 characters)</div>
+              </div>
+              <div class="col-md-6">
+                <label for="emailInput" class="form-label">Email Address</label>
+                <input type="email" id="emailInput" class="form-control" placeholder="you@email.com">
+                <div class="invalid-feedback">Please enter a valid email address</div>
+              </div>
+              <div class="col-12">
+                <label for="subjectInput" class="form-label">Subject <span style="color:var(--warm-gray);font-size:0.72rem">(optional)</span></label>
+                <input type="text" id="subjectInput" class="form-control" placeholder="What's this about?">
+              </div>
+              <div class="col-12">
+                <label for="messageInput" class="form-label">Message</label>
+                <textarea id="messageInput" class="form-control" rows="5" placeholder="Tell us what's on your mind..."></textarea>
+                <div class="invalid-feedback">Message must be at least 10 characters</div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-send">
+                  <i class="bi bi-send me-2"></i>Send Message
+                </button>
+                <div class="success-alert" id="successMsg">
+                  <i class="bi bi-check-circle me-2"></i>
+                  Thank you! Your message has been sent. We'll get back to you soon.
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div class="col-lg-5">
+        <p class="section-label">Reach Us</p>
+        <h3 class="section-title" style="font-size:1.8rem">Contact <em>Information</em></h3>
+        <div class="section-divider"></div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <div class="contact-info-label">Our Studio</div>
+            <div class="contact-info-val">42 Fashion Street, Jubilee Hills<br>Hyderabad, Telangana 500033</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-val">+91 98765 43210</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-val">hello@velour.fashion</div>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-clock"></i></div>
+          <div>
+            <div class="contact-info-label">Store Hours</div>
+            <div class="contact-info-val">Mon – Sat: 10am – 8pm<br>Sunday: 11am – 6pm</div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="section-label mt-4 mb-3">Follow Us</div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-pinterest"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+        </div>
+
+        <!-- Map placeholder -->
+        <div style="margin-top:32px;height:180px;background:var(--mist);display:flex;align-items:center;justify-content:center;border:1px solid var(--mist)">
+          <div style="text-align:center;color:var(--warm-gray)">
+            <i class="bi bi-map fs-2 mb-2 d-block"></i>
+            <div style="font-size:0.78rem;letter-spacing:0.1em">Map — Jubilee Hills, Hyderabad</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ STRIP -->
+<section style="background:var(--champagne);padding:60px 0" class="page-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <p class="section-label">Quick Answers</p>
+      <h3 class="section-title" style="font-size:1.8rem">Frequently Asked <em>Questions</em></h3>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item" style="border:none;border-bottom:1px solid var(--mist);border-radius:0;background:transparent">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1"
+                style="background:transparent;color:var(--charcoal);font-family:var(--font-display);font-size:1.05rem;font-weight:300;box-shadow:none">
+                What is your return policy?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="font-size:0.88rem;color:var(--warm-gray);padding-top:0">
+                We offer hassle-free returns within 15 days of delivery. Items must be unworn, unwashed, and in original packaging with tags attached.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item" style="border:none;border-bottom:1px solid var(--mist);border-radius:0;background:transparent">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2"
+                style="background:transparent;color:var(--charcoal);font-family:var(--font-display);font-size:1.05rem;font-weight:300;box-shadow:none">
+                How long does shipping take?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="font-size:0.88rem;color:var(--warm-gray);padding-top:0">
+                Standard shipping takes 3-5 business days. Express delivery (1-2 days) is available for an additional charge. Free shipping on orders above ₹1,999.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item" style="border:none;border-radius:0;background:transparent">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3"
+                style="background:transparent;color:var(--charcoal);font-family:var(--font-display);font-size:1.05rem;font-weight:300;box-shadow:none">
+                Do you offer size exchange?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body" style="font-size:0.88rem;color:var(--warm-gray);padding-top:0">
+                Yes! Size exchanges are free of charge on your first exchange per order. Simply contact us within 15 days of delivery with your order number.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h3 class="cart-drawer-title">Your Bag</h3>
+    <button class="cart-close-btn" onclick="closeCartDrawer()">×</button>
+  </div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cartTotalPrice">₹0</span>
+    </div>
+    <button class="btn-checkout">Checkout</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand"><span style="font-style:italic">Vel</span>our</div>
+        <div class="footer-tagline">Western Dress Collection — Est. 2025</div>
+      </div>
+      <div class="col-md-2 offset-md-2">
+        <div class="footer-heading">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dresses.html">Dresses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom text-center">© 2025 Velour Western Dress Collection. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
